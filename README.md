@@ -600,13 +600,13 @@ Methods are grouped by semantic family and design route, in order of first relea
 - **RoboJudge-9B**\*: RoboJudge: Multimodal Language Models as Judges for Embodied Video Generation `2026.10`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.27782) <sub>Native output: physical adherence + instruction alignment + rationale</sub>
 
-- **TIF\***: Trusting Imagined Futures: Auditing Imagined Rewards for VLA Post-Training `2026.11`  
+- **TIF**\*: Trusting Imagined Futures: Auditing Imagined Rewards for VLA Post-Training `2026.11`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.04873) <sub>Native output: utility + 5D quality + audit risk</sub>
 
-- **Verify2Act\***: Critic-Guided Latent World Models for Verifying Language-Conditioned Manipulation Plans `2026.11`  
+- **Verify2Act**\*: Critic-Guided Latent World Models for Verifying Language-Conditioned Manipulation Plans `2026.11`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.25243) <sub>Native output: consistency + goal satisfaction</sub>
 
-- **WorldPhyReward\***: WorldPhy: Benchmarking Fine-Grained Physical Plausibility of World Models in Robotics `2026.11`  
+- **WorldPhyReward**\*: WorldPhy: Benchmarking Fine-Grained Physical Plausibility of World Models in Robotics `2026.11`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.34130) [![Code](https://img.shields.io/github/stars/chuziyuan139/WorldPhy?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/chuziyuan139/WorldPhy) [![Weights](https://img.shields.io/badge/-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/pandabear139/WorldPhyReward) [![Data](https://img.shields.io/badge/-Data-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/pandabear139/WorldPhy) <sub>Native output: 7D physical/instruction scores + reasons</sub>
 
 #### Protocol judges and runtime verification
@@ -620,10 +620,10 @@ Methods are grouped by semantic family and design route, in order of first relea
 - **VeriFine-Judge**: VeriFine: Scaling Verification for Self-Improvement in Embodied Reasoning `2026.10`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.08761) <sub>Native output: rubric scores + diagnostics</sub>
 
-- **SealedLoop‡**: Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies `2026.11`  
+- **SealedLoop**‡: Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies `2026.11`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.33794) [![Code](https://img.shields.io/github/stars/zilin-huang/SealedLoop?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/zilin-huang/SealedLoop) [![Data](https://img.shields.io/badge/-Data-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/zilinhuang/SealedLoop) <sub>Native output: sealed sequential keep/rollback test</sub>
 
-- **RoboVerify‡**: A Self-Verification Harness for Agentic Robotics `2026.11`  
+- **RoboVerify**‡: A Self-Verification Harness for Agentic Robotics `2026.11`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.40769) [![Code](https://img.shields.io/github/stars/roboverify/roboverify?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/roboverify/roboverify) <sub>Native output: geometry-grounded candidate selection</sub>
 
 Related evaluators outside the survey's corpus: [GORDON](https://arxiv.org/abs/2608.03753) · [ProgAgent](https://arxiv.org/abs/2603.07784) · [EVOLVE-VLA](https://arxiv.org/abs/2512.14666) · [ProgVLA](https://arxiv.org/abs/2605.28231) · [Diffusion Reward](https://arxiv.org/abs/2312.14134) · [VLA-Corrector](https://arxiv.org/abs/2609.06508) · [Success Visitation Matching](https://arxiv.org/abs/2606.23640)
