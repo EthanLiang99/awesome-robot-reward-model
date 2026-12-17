@@ -50,18 +50,19 @@ This repository accompanies our survey [**Robotic Reward Models in the Foundatio
   </a>
 </p>
 
-<p align="center"><sub>114 methods by semantic family and design route. * evaluates generated behavior; ‡ is a protocol or harness.</sub></p>
+<p align="center"><sub>114 survey methods by semantic family and design route (the list below now tracks 155 methods). * evaluates generated behavior; ‡ is a protocol or harness.</sub></p>
 
 | Family | Question it answers | Typical native output | Methods |
 |---|---|---|---|
-| [Outcome](#outcome) | Is the task done, or will it fail? | success probability, 1–5 grade, failure score | 12 |
-| [Absolute Progress](#absolute-progress) | How far along is it? | progress in [0, 1], completion percentage | 29 |
-| [Relative](#relative) | Which is better? | pairwise preference, signed change between two states | 23 |
-| [Temporal Value](#temporal-value) | Which stage, and how well is it going? | stage progress, seconds to completion, V and Q values | 26 |
-| [Hybrid](#hybrid) | What happened, and on what evidence? | progress with success and preference, a verdict with its cause | 24 |
+| [Outcome](#outcome) | Is the task done, or will it fail? | success probability, 1–5 grade, failure score | 23 |
+| [Absolute Progress](#absolute-progress) | How far along is it? | progress in [0, 1], completion percentage | 37 |
+| [Relative](#relative) | Which is better? | pairwise preference, signed change between two states | 27 |
+| [Temporal Value](#temporal-value) | Which stage, and how well is it going? | stage progress, seconds to completion, V and Q values | 31 |
+| [Hybrid](#hybrid) | What happened, and on what evidence? | progress with success and preference, a verdict with its cause | 37 |
 
 ## 📢 News
 
+- [x] `2026.12` Added 41 recent robotic reward models, 7 benchmarks, 4 datasets, and 8 empirical audits (Oct–Dec 2026).
 - [x] `2026.11` First release: 114 methods in five families, with benchmarks and data resources.
 - [x] `2026.11` [RewardBox](https://github.com/showlab/RewardBox) toolbox (RRM-Hub) and [RRM-Bench-1K](https://huggingface.co/datasets/Ethanliang99/RRM-Bench-1K) data released.
 - [x] `2026.11` Survey paper released on [arXiv:2611.20741](https://arxiv.org/abs/2611.20741).
@@ -91,6 +92,16 @@ This repository accompanies our survey [**Robotic Reward Models in the Foundatio
 
 - **Intrinsic Robot Rewarding**  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.17115)
+
+**Empirical audits and analyses**
+- [CriticHack](https://arxiv.org/abs/2610.02527) (`2026.10`): wrong-object reward hacking in visual reward models (Robometer, RoboReward-8B) under RL fine-tuning.
+- [Coverage Shift in VLM Success Monitoring](https://arxiv.org/abs/2610.24801) (`2026.10`): stronger policies leave harder-to-detect residual failures for fixed VLM judges.
+- [The Right Kind of Wrong](https://arxiv.org/abs/2611.36563) (`2026.11`): systematic comparison of four counterfactual failure data sources for manipulation reward learning.
+- [EgoOddball](https://arxiv.org/abs/2611.38981) (`2026.11`): audits episode-length confounds in runtime failure monitors (FIPER, Sentinel, SAFE).
+- [Knowing When to Yield](https://arxiv.org/abs/2612.02664) (`2026.12`): audits duration-dependent scoring and decision-time alarms for chunked diffusion policies.
+- [Judging the Robot Arena](https://arxiv.org/abs/2612.02846) (`2026.12`): evaluates video-language model judges against human A/B votes across 3,879 RoboArena sessions.
+- [Under Pressure](https://arxiv.org/abs/2612.24602) (`2026.12`): characterizes learned progress reward reliability under increasing shaping weight in real-world RL.
+- [Correlation Is Not Agreement](https://arxiv.org/abs/2612.26425) (`2026.12`): audits trial-level verdict agreement of world models used as robot policy evaluators.
 
 Related lists: [Awesome Progress Reward Model](https://github.com/VanceChu/Awesome-Progress-Reward-Model) · [Awesome Robot Failure Management](https://robot-failures.github.io/awesome-robot-failure-management/datasets.html) · [RewardScope](https://github.com/philfung/reward-scope)
 
@@ -125,6 +136,15 @@ Methods are grouped by semantic family and design route, in order of first relea
 - **World-VLA-Loop**\*: Closed-Loop Learning of Video World Model and VLA Policy `2026.02`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2602.06508) <sub>Native output: success score</sub>
 
+- **VLMeg**: Harnessing VLM in Embodied RL: From Reward Regressor to Success Detector via Exploration-Augmented Key-Observation Gating `2026.10`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.15401) <sub>Native output: gated binary success</sub>
+
+- **RoboJev-27B**: RoboJev: An Open Vision-Language Judge for Robot Success Detection `2026.10`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.33718) [![Weights](https://img.shields.io/badge/-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/josefchen/RoboJev-27B) [![Data](https://img.shields.io/badge/-Data-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/josefchen/RoboJev-evals) <sub>Native output: binary success probability</sub>
+
+- **Robotic Reward-R1**: RL-Based Reward Model Training for World-Model-Driven VLA Policy `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.19314) [![Weights](https://img.shields.io/badge/-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/pkulium/RoboReward-R1) <sub>Native output: 1–5 progress grade + rationale</sub>
+
 #### Predictive and policy-internal failure monitors
 
 - **Sentinel**‡: Unpacking Failure Modes of Generative Policies: Runtime Monitoring of Consistency and Progress `2024.10`  
@@ -141,6 +161,30 @@ Methods are grouped by semantic family and design route, in order of first relea
 
 - **FAVOR**: Future Anchored Verification and Online Recovery for World Action Models `2026.10`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.06280) <sub>Native output: deviation-event probability</sub>
+
+- **Progress Probes**: Progress Probes P²: Lightweight Runtime Monitoring for Vision-Language-Action Models `2026.10`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.31613) <sub>Native output: activation-probed progress deviation</sub>
+
+- **VLA-Tug**: Failure Prediction and Classification in Vision-Language-Action Models Via Calibrated Latent Probing `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.08425) <sub>Native output: calibrated failure score + failure mode</sub>
+
+- **MIND**: Detecting and Explaining Robot Policy Failures from Sparse Internal Features `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.10400) <sub>Native output: failure alarm + concept attribution</sub>
+
+- **SFF**: Streaming Failure Forecasting: VLA Failure Monitors That Keep Learning After Deployment `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.11688) <sub>Native output: online-adapted failure score</sub>
+
+- **WAIT**: Introspective Features for Failure Prediction in Vision-Language-Action Models `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.06308) <sub>Native output: failure probability</sub>
+
+- **TRACE**: Tracking Intra- and Inter-Chunk Evolution via Action-to-Action Attention for VLA Failure Detection `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.06941) <sub>Native output: online failure score</sub>
+
+- **VSAS**: Visual State-Attention Stagnation for Detecting and Escaping VLA Failures `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.16143) <sub>Native output: stagnation failure score</sub>
+
+- **ReSET**: Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.24820) <sub>Native output: sequential change-point alarm</sub>
 
 ### Absolute Progress
 
@@ -204,6 +248,21 @@ Methods are grouped by semantic family and design route, in order of first relea
 - **AnyviewMeter**: Adapting Robotic Reward Models with Camera Geometry and Multi-View Attention `2026.09`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.20106) <sub>Native output: task progress</sub>
 
+- **DiTaR**: Disentangling Task-Relevant Latent Dynamics for Reward Modeling `2026.10`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.14159) [![Code](https://img.shields.io/github/stars/phai-lab/DiTaR?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/phai-lab/DiTaR) <sub>Native output: directional latent-dynamics progress</sub>
+
+- **NimCritic**: Predictive Long-Horizon Progress Modeling with Action-Aware Quantification `2026.10`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.32776) <sub>Native output: continuous dense progress</sub>
+
+- **RoboLongR**: Causally Consistent Rewards Teach Robots to Progressively Master Long-Horizon Manipulation `2026.10`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.33863) <sub>Native output: history-dependent progress</sub>
+
+- **Yuheng**: Toward Universal Progress Modeling through In-Context Learning and Semantic Alignment `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.38542) [![Code](https://img.shields.io/github/stars/primotion-ai/Yuheng-Inference?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/primotion-ai/Yuheng-Inference) [![Weights](https://img.shields.io/badge/-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/primotion-ai/Yuheng) <sub>Native output: reference-anchored progress</sub>
+
+- **RoboProgress**: Dense Reward Prediction with Spatio-Temporal Reasoning `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.10013) [![Code](https://img.shields.io/github/stars/paulpacaud/roboprogress?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/paulpacaud/roboprogress) [![Weights](https://img.shields.io/badge/-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/paulpacaud/RoboProgress-Qwen3VL-4B) [![Data](https://img.shields.io/badge/-Data-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/paulpacaud/RoboticRewardModels-Benchmarks) <sub>Native output: grounded frame-level progress</sub>
+
 #### Prompted, token-level, and reasoning-based progress
 
 - **ProgressLM**: Towards Progress Reasoning in Vision-Language Models `2026.01`  
@@ -230,6 +289,9 @@ Methods are grouped by semantic family and design route, in order of first relea
 - **ARS**‡: Agentic Reward System for Robot Learning `2026.09`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.34484) <sub>Native output: per-frame progress</sub>
 
+- **D&A**: Decoupling Description and Assessment Enables VLMs as Zero-Shot Robotic Reward Models `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.03622) [![Code](https://img.shields.io/github/stars/memmelma/dna?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/memmelma/dna) [![Data](https://img.shields.io/badge/-Data-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/memmelma/dnabench) <sub>Native output: rubric-calibrated progress</sub>
+
 #### Policy- and world-model-coupled progress
 
 - **World-Env**\*: RehearseVLA: Simulated Post-Training for VLAs with Physically-Consistent World Model `2025.09`  
@@ -240,6 +302,12 @@ Methods are grouped by semantic family and design route, in order of first relea
 
 - **NavWAM**: A Navigation World Action Model for Goal-Conditioned Visual Navigation `2026.06`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2606.13494) <sub>Native output: progress value</sub>
+
+- **VICTR (IC-VFE)**: VICTR: Value-Informed In-Context Learning for Vision-Language-Action Models `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.08698) [![Code](https://img.shields.io/github/stars/ai4ce/VICTR?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/ai4ce/VICTR) [![Weights](https://img.shields.io/badge/-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/collections/ai4ce/victr-value-informed-in-context-learning-for-vlas) <sub>Native output: demo-conditioned task progress</sub>
+
+- **PACE**: Progress Actively-internalized Conditioning Execution for Long-horizon Manipulation `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.04051) [![Code](https://img.shields.io/github/stars/Fei-Ni/PACE?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/Fei-Ni/PACE) <sub>Native output: internalized progress + pace consistency</sub>
 
 ### Relative
 
@@ -294,6 +362,9 @@ Methods are grouped by semantic family and design route, in order of first relea
 - **RAPID**: Scaling Vision-Language Reward Learning for Robot Manipulation in Parallel Simulation `2026.09`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.21767) <sub>Native output: preference utility</sub>
 
+- **SPEAR**: Selective Preference Elicitation with Adaptive Rewards for VLM-Guided Robotic Manipulation `2026.10`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.21621) <sub>Native output: selective VLM preference utility</sub>
+
 #### Candidate-action comparators
 
 - **RoboMonkey**: Scaling Test-Time Sampling and Verification for Vision-Language-Action Models `2025.06`  
@@ -319,6 +390,15 @@ Methods are grouped by semantic family and design route, in order of first relea
 
 - **DiVeR**: Decision-Critical Verifier Learning for VLA Test-Time Scaling `2026.10`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.04933) <sub>Native output: candidate utility</sub>
+
+- **ForkCast**: Predictive Recovery for Vision-Language-Action Policies via Counterfactual Futures `2026.10`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.18650) <sub>Native output: counterfactual candidate progress</sub>
+
+- **VeriVLA**: Adaptive Test-Time Verification for Flow-Based VLAs with Latent World Models `2026.10`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.21985) <sub>Native output: candidate-chunk progress ranking</sub>
+
+- **HDH**: Learning Low-Latency Action Verification for Frozen Vision-Language-Action Models `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.14834) <sub>Native output: candidate-chunk success score</sub>
 
 ### Temporal Value
 
@@ -355,6 +435,18 @@ Methods are grouped by semantic family and design route, in order of first relea
 
 - **STDR**: Stage-Transition Dense Reward Modeling for Reinforcement Learning `2026.06`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2606.31377) <sub>Native output: stage + within-stage progress</sub>
+
+- **REMORA**: Tracking Task Progress Through Errors and Recovery: A Benchmark and Recurrent Distributional Model `2026.10`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.39125) <sub>Native output: distributional stage progress</sub>
+
+- **RM-VLM**: From Natural-Language Task Descriptions to Vision-Grounded Reward Machines `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.08308) <sub>Native output: automaton transition value</sub>
+
+- **Grana**: Compositional Reward Modeling for Long-Horizon Robot Manipulation `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.24926) [![Code](https://img.shields.io/github/stars/NVlabs/Grana?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/NVlabs/Grana) <sub>Native output: open-vocab subtask + composed progress</sub>
+
+- **RoboStep**: Robot Rewards Benefit from Tracking Task Progress Step by Step `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.39097) <sub>Native output: step-gated dense reward</sub>
 
 #### Temporal distance values
 
@@ -408,6 +500,9 @@ Methods are grouped by semantic family and design route, in order of first relea
 - **MetaWAM**: From Video Frames to Robot Meta-Frames: A Unified Latent Interface for World Action Models `2026.11`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.14365) <sub>Native output: return value</sub>
 
+- **DexWAC**: A Unified World-Actor-Critic Model for Dexterous Robot Manipulation `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.32654) <sub>Native output: endpoint reward + bootstrapped value</sub>
+
 ### Hybrid
 
 [![Hybrid](https://img.shields.io/badge/-Hybrid-6E6E6E?style=flat-square)](#-taxonomy) ***What happened, and on what evidence?*** Composes several judgments, from different families or as the fields of a structured verification judgment.
@@ -447,6 +542,21 @@ Methods are grouped by semantic family and design route, in order of first relea
 - **Flora-Rewarder**: FLORA: An Open Model Suite for Scaling Robotics Data Engines `2026.10`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.31779) [![Code](https://img.shields.io/github/stars/NVlabs/Flora?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/NVlabs/Flora) [![Weights](https://img.shields.io/badge/-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/nvidia/Flora-Rewarder) ![RewardBox](https://img.shields.io/badge/-RewardBox-3E5C76?style=flat-square) <sub>Native output: episode grade (1–5) + step action quality + rubric scores</sub>
 
+- **Event2Reward**: Learning Robotic Rewards from Progress Relations `2026.10`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.39212) <sub>Native output: absolute + relative progress potential</sub>
+
+- **RoboFailAtlas**: Structured Reward Learning from Diverse Robot Failures `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.41560) [![Code](https://img.shields.io/github/stars/LianGroup-NJU/RoboFailAtlas-2026?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/LianGroup-NJU/RoboFailAtlas-2026) [![Weights](https://img.shields.io/badge/-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/LianGroup-NJU/RoboFailAtlas-Joint-RM) [![Data](https://img.shields.io/badge/-Data-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/LianGroup-NJU/RoboFailAtlas) <sub>Native output: progress + success + failure taxonomy</sub>
+
+- **TouchMeter**: Grounding Robotic Reward Models in Physical Interaction Events `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.17163) <sub>Native output: progress + contact keyframes + countdown</sub>
+
+- **RoboPRM**: Knowing How Far Is Not Knowing Which Way: Robotics Progress Ranking Model for Test-Time Steering `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.23627) <sub>Native output: global progress + local candidate ranking</sub>
+
+- **Glancer**: Done or Gone Wrong, at a Glance: An Online Judge for Closed-Loop Embodied Agents `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.24607) <sub>Native output: subtask completion + failure probability</sub>
+
 #### Structured process critics and failure diagnosis
 
 - **AHA**: A Vision-Language-Model for Detecting and Reasoning Over Failures in Robotic Manipulation `2024.10`  
@@ -460,6 +570,15 @@ Methods are grouped by semantic family and design route, in order of first relea
 
 - **VLAC-Cut**: HELP: Human-Efficient Large-Scale Robot Post-Training with Rollout Segmentation `2026.07`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2607.09776) [![Code](https://img.shields.io/github/stars/InternRobotics/VLAC-cut?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/InternRobotics/VLAC-cut) [![Weights](https://img.shields.io/badge/-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/InternRobotics/VLAC-Cut) [![Data](https://img.shields.io/badge/-Data-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/InternRobotics/VLAC-Cut-FullData) ![RewardBox](https://img.shields.io/badge/-RewardBox-3E5C76?style=flat-square) <sub>Native output: signed progress + diagnosis + cut points</sub>
+
+- **PROVE / PROVE-Lite**: PROVE: Predict-to-Specify and Observe-to-Verify for Human-Aligned Evaluation of Mobile Manipulation `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.33733) <sub>Native output: outcome + per-condition diagnosis</sub>
+
+- **Pass-Critic**: A Phase-Semantic Critic with Online-to-Offline Memory for Deployed Vision-Language-Action Policies `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.05317) [![Code](https://img.shields.io/github/stars/dreamkeeperhu/Pass-Critic?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/dreamkeeperhu/Pass-Critic) <sub>Native output: 4-way phase-semantic verdict</sub>
+
+- **APE**: Agentic Progress Estimation for Robotic Tasks `2026.12`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.13848) <sub>Native output: progress + when/why/where diagnosis</sub>
 
 #### Judges for generated robot behavior
 
@@ -481,6 +600,15 @@ Methods are grouped by semantic family and design route, in order of first relea
 - **RoboJudge-9B**\*: RoboJudge: Multimodal Language Models as Judges for Embodied Video Generation `2026.10`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.27782) <sub>Native output: physical adherence + instruction alignment + rationale</sub>
 
+- **TIF\***: Trusting Imagined Futures: Auditing Imagined Rewards for VLA Post-Training `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.04873) <sub>Native output: utility + 5D quality + audit risk</sub>
+
+- **Verify2Act\***: Critic-Guided Latent World Models for Verifying Language-Conditioned Manipulation Plans `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.25243) <sub>Native output: consistency + goal satisfaction</sub>
+
+- **WorldPhyReward\***: WorldPhy: Benchmarking Fine-Grained Physical Plausibility of World Models in Robotics `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.34130) [![Code](https://img.shields.io/github/stars/chuziyuan139/WorldPhy?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/chuziyuan139/WorldPhy) [![Weights](https://img.shields.io/badge/-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/pandabear139/WorldPhyReward) [![Data](https://img.shields.io/badge/-Data-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/pandabear139/WorldPhy) <sub>Native output: 7D physical/instruction scores + reasons</sub>
+
 #### Protocol judges and runtime verification
 
 - **PRM-as-a-Judge**‡: A Dense Evaluation Paradigm for Fine-Grained Robotic Auditing `2026.03`  
@@ -491,6 +619,12 @@ Methods are grouped by semantic family and design route, in order of first relea
 
 - **VeriFine-Judge**: VeriFine: Scaling Verification for Self-Improvement in Embodied Reasoning `2026.10`  
   [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.08761) <sub>Native output: rubric scores + diagnostics</sub>
+
+- **SealedLoop‡**: Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.33794) [![Code](https://img.shields.io/github/stars/zilin-huang/SealedLoop?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/zilin-huang/SealedLoop) [![Data](https://img.shields.io/badge/-Data-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/zilinhuang/SealedLoop) <sub>Native output: sealed sequential keep/rollback test</sub>
+
+- **RoboVerify‡**: A Self-Verification Harness for Agentic Robotics `2026.11`  
+  [![Paper](https://img.shields.io/badge/-Paper-E58A8F?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.40769) [![Code](https://img.shields.io/github/stars/roboverify/roboverify?style=flat-square&logo=github&label=Code&color=B7CADB)](https://github.com/roboverify/roboverify) <sub>Native output: geometry-grounded candidate selection</sub>
 
 Related evaluators outside the survey's corpus: [GORDON](https://arxiv.org/abs/2608.03753) · [ProgAgent](https://arxiv.org/abs/2603.07784) · [EVOLVE-VLA](https://arxiv.org/abs/2512.14666) · [ProgVLA](https://arxiv.org/abs/2605.28231) · [Diffusion Reward](https://arxiv.org/abs/2312.14134) · [VLA-Corrector](https://arxiv.org/abs/2609.06508) · [Success Visitation Matching](https://arxiv.org/abs/2606.23640)
 
@@ -519,6 +653,13 @@ Related evaluators outside the survey's corpus: [GORDON](https://arxiv.org/abs/2
 | [RoboPulse++](https://arxiv.org/abs/2608.14284) | Interval-level progress direction | 2,244 intervals |
 | [FailBench](https://arxiv.org/abs/2609.03611) | Binary success detection | 2,197 attempts; 14 sources |
 | [RoboValue](https://arxiv.org/abs/2610.26663) | Grounding, progress, recovery, and subtask credit | 2,792 test trajectories; 15 sim + 20 real tasks |
+| [LOOM](https://arxiv.org/abs/2610.32776) | Long-horizon action-weighted dense progress | 19,618 calibrated frames |
+| [ReSTEP](https://arxiv.org/abs/2610.39125) | Stage progress through errors and recovery | 3,156 real-robot episodes; 2 tasks |
+| [WorldPhy](https://arxiv.org/abs/2611.34130) | Fine-grained physical plausibility of world models | 300 tasks; > 12k annotations |
+| [Yuheng Bench](https://arxiv.org/abs/2611.38542) | OOD progress calibration across balanced outcomes | OOD success/suboptimal/failure set |
+| [RoboGrade](https://arxiv.org/abs/2611.40931) | Multidimensional execution quality (REQS 0–5) | ~2,300 episodes; 23 sources; 15 embodiments |
+| [RoboProgBench](https://arxiv.org/abs/2612.10013) | Grounded dense progress and progress transition accuracy | 80k train; 1k annotated OOD eval |
+| [WorldTruth](https://arxiv.org/abs/2612.11851) | Failure fidelity in robotic world models | 506 task-specific failure templates |
 
 ## 🗂️ D. Data
 
@@ -526,6 +667,7 @@ Related evaluators outside the survey's corpus: [GORDON](https://arxiv.org/abs/2
 - [RBM-1M](https://arxiv.org/abs/2603.02115) (Robometer): more than one million trajectories with progress, success, and preference labels.
 - [Robo-Dopamine GRM data](https://huggingface.co/datasets/tanhuajie2001/Robo-Dopamine-GRM-Dataset): multiview state pairs built from annotated keyframes.
 - [DenseReward corpus](https://huggingface.co/datasets/densereward/DenseReward): simulated episodes with failures and recoveries.
+- [RoboFailAtlas](https://huggingface.co/datasets/LianGroup-NJU/RoboFailAtlas) ([paper](https://arxiv.org/abs/2611.41560)): 124,354 manipulation trajectories across 85 tasks, including 29,500 with event-level failure, progress, and outcome annotations.
 
 **Robot failure and recovery data**
 - [RoboMIND](https://arxiv.org/abs/2412.13877): real teleoperation failures annotated with their causes.
@@ -535,6 +677,9 @@ Related evaluators outside the survey's corpus: [GORDON](https://arxiv.org/abs/2
 - [Dream2Fix](https://arxiv.org/abs/2603.13528): failures generated by a world model from real demonstrations.
 - [SO-101 deployment study](https://arxiv.org/abs/2606.08881): naturally occurring failures on a low-cost arm.
 - [EgoRecovery](https://arxiv.org/abs/2607.19745): human recovery behavior from an egocentric view.
+- [Rollout then Recycle (ArmnetBench v0.1)](https://arxiv.org/abs/2611.03168): 3,718 labelled real-robot SO-101 episodes (73% failures) across 7 policies and 12 tasks, released in reward-model format.
+- [VLA-Tug dataset](https://arxiv.org/abs/2611.08425): 3,180 annotated manipulation episodes for latent failure detection in VLAs.
+- [FailureGen](https://arxiv.org/abs/2611.22367): synthetic robot failure videos with temporal event annotations generated by an action-conditioned Cosmos world model.
 
 **Real-robot evaluation platforms**
 - [RoboChallenge Table30 and Table30 V2](https://robochallenge.ai/): learned policies scored by a rubric on standardized tasks; the source of RRM-Bench-1K.
